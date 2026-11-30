@@ -200,14 +200,14 @@ public class CadastroCompromisso extends JFrame {
 		tableCompromissos = new JTable();
 		tableCompromissos.setModel(new DefaultTableModel(
 			new Object[][] {},
-			new String[] { "ID", "Contato", "Local", "Data", "Hora", "Observação" }
+			new String[] { "Contato", "Local", "Data", "Hora", "Observação" }
 		));
 		scrollPane.setViewportView(tableCompromissos);
 		contentPane.setLayout(gl_contentPane);
 
-		// Carrega os combos e a tabela assim que a tela abre
-		carregarCombos();
-		carregarTabela();
+		//Carrega apenas os combos na abertura; a tabela fica vazia até clicar em Consultar
+		  carregarCombos();
+		//carregarTabela();
 	}
 
 	private void carregarCombos() {
@@ -231,9 +231,9 @@ public class CadastroCompromisso extends JFrame {
 		List<Compromisso> lista = new CompromissoDao().consultar();
 		for (Compromisso comp : lista) {
 			modelo.addRow(new Object[] {
-				comp.getId(),
+				//comp.getId(),
 				comp.getContato().getNome(),
-				comp.getLocal().getNome(),
+				comp.getLocal().getEndereco(),
 				comp.getData(),
 				comp.getHora(),
 				comp.getObservacao()

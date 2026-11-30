@@ -37,12 +37,12 @@ public class CompromissoDao implements ICRUDcompromisso {
         List<Compromisso> lista = new ArrayList<>();
         try {
             // O INNER JOIN busca o nome do contato e o nome do local pelas chaves estrangeiras
-            String sql = "SELECT c.id, c.data, c.hora, c.observacao, "
-                       + "ct.id AS id_contato, ct.nome AS nome_contato, "
-                       + "l.id AS id_local, l.nome AS nome_local "
-                       + "FROM tb_compromissos c "
-                       + "INNER JOIN tb_contatos ct ON c.id_contato = ct.id "
-                       + "INNER JOIN tb_cadastrolocal l ON c.id_local = l.id";
+        	String sql = "SELECT c.data, c.hora, c.observacao, "
+                    + "ct.id AS id_contato, ct.nome AS nome_contato, "
+                    + "l.id AS id_local, l.endereco AS endereco_local "
+                    + "FROM tb_compromissos c "
+                    + "INNER JOIN tb_contatos ct ON c.id_contato = ct.id "
+                    + "INNER JOIN tb_cadastrolocal l ON c.id_local = l.id";
             
             PreparedStatement stm = ConectaDB.getConexao().prepareStatement(sql);
             ResultSet rs = stm.executeQuery();
@@ -54,10 +54,10 @@ public class CompromissoDao implements ICRUDcompromisso {
                 
                 CadastroLocal cl = new CadastroLocal();
                 cl.setId(rs.getInt("id_local"));
-                cl.setNome(rs.getString("nome_local"));
+                cl.setEndereco(rs.getString("endereco_local"));
                 
                 Compromisso comp = new Compromisso();
-                comp.setId(rs.getInt("id"));
+                //comp.setId(rs.getInt("id"));
                 comp.setContato(ct);
                 comp.setLocal(cl);
                 comp.setData(rs.getString("data"));
