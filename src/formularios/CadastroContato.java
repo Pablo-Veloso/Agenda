@@ -167,7 +167,7 @@ public class CadastroContato extends javax.swing.JFrame {
         	new Object[][] {
         	},
         	new String[] {
-        		"CELULAR", "EMAIL", "NOME", "ID"
+        		"CELULAR", "EMAIL", "NOME"
         	}
         ));
         ScrollContato.setViewportView(table_contato);

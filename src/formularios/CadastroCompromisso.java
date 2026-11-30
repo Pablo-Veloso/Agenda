@@ -26,13 +26,15 @@ import DAO.ContatoDao;
 import entidades.CadastroLocal;
 import entidades.Compromisso;
 import entidades.Contato;
+import com.toedter.calendar.JDateChooser;
+import java.text.SimpleDateFormat;
 
 public class CadastroCompromisso extends JFrame {
 
 	private PainelFundo contentPane;
 	private JComboBox<Contato> cbContato;
 	private JComboBox<CadastroLocal> cbLocal;
-	private JTextField txtData;
+	private JDateChooser txtData;
 	private JTextField txtHora;
 	private JTextField txtObservacao;
 	private JTable tableCompromissos;
@@ -63,8 +65,12 @@ public class CadastroCompromisso extends JFrame {
 		JLabel lblData = new JLabel("Data");
 		lblData.setForeground(Color.WHITE);
 
-		txtData = new JTextField();
-		txtData.setColumns(10);
+		txtData = new JDateChooser();
+		txtData.setDateFormatString("dd/MM/yyyy");
+		txtData.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+		txtData.getJCalendar().setWeekOfYearVisible(false); // Remove a coluna 49, 50, 51...
+		txtData.getJCalendar().setTodayButtonVisible(true); // Adiciona botão "Hoje" no rodapé
+		txtData.getJCalendar().setTodayButtonText("Hoje");
 
 		JLabel lblHora = new JLabel("Hora");
 		lblHora.setForeground(Color.WHITE);
@@ -85,25 +91,28 @@ public class CadastroCompromisso extends JFrame {
 					JOptionPane.showMessageDialog(rootPane, "Selecione um contato e um local.");
 					return;
 				}
-				if (txtData.getText().trim().isEmpty() || txtHora.getText().trim().isEmpty()) {
+				if (txtData.getDate() == null || txtHora.getText().trim().isEmpty()) {
 					JOptionPane.showMessageDialog(rootPane, "Informe a data e a hora do compromisso.");
 					return;
 				}
 
+				SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+				String dataFormatada = sdf.format(txtData.getDate());
+
 				Compromisso comp = new Compromisso();
 				comp.setContato((Contato) cbContato.getSelectedItem());
 				comp.setLocal((CadastroLocal) cbLocal.getSelectedItem());
-				comp.setData(txtData.getText());
+				comp.setData(dataFormatada);
 				comp.setHora(txtHora.getText());
 				comp.setObservacao(txtObservacao.getText());
 
 				CompromissoDao dao = new CompromissoDao();
 				if (dao.inserir(comp) != null) {
 					JOptionPane.showMessageDialog(rootPane, "Compromisso cadastrado com sucesso!");
-					txtData.setText("");
+					txtData.setDate(null);
 					txtHora.setText("");
 					txtObservacao.setText("");
-					carregarTabela(); // Atualiza a tabela automaticamente após salvar
+					// carregarTabela();
 				}
 			}
 		});
@@ -145,11 +154,11 @@ public class CadastroCompromisso extends JFrame {
 								.addGroup(gl_contentPane.createSequentialGroup()
 									.addGroup(gl_contentPane.createParallelGroup(Alignment.LEADING)
 										.addComponent(lblData)
-										.addComponent(txtData, GroupLayout.PREFERRED_SIZE, 110, GroupLayout.PREFERRED_SIZE))
+										.addComponent(txtData, GroupLayout.PREFERRED_SIZE, 135, GroupLayout.PREFERRED_SIZE))
 									.addGap(15)
 									.addGroup(gl_contentPane.createParallelGroup(Alignment.LEADING)
 										.addComponent(lblHora)
-										.addComponent(txtHora, GroupLayout.PREFERRED_SIZE, 110, GroupLayout.PREFERRED_SIZE)))
+										.addComponent(txtHora, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)))
 								.addComponent(lblObservacao)
 								.addComponent(txtObservacao)
 								.addComponent(btnGravar, GroupLayout.PREFERRED_SIZE, 90, GroupLayout.PREFERRED_SIZE))

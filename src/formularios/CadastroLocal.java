@@ -147,7 +147,7 @@ public class CadastroLocal extends javax.swing.JFrame {
 				dispose(); // Fecha a tela de Local
 			}
 		});
-		btnCompromisso.setBounds(642, 383, 89, 23);
+		btnCompromisso.setBounds(642, 39, 89, 23);
 		contentPane.add(btnCompromisso);
 
 	}
