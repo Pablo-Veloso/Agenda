@@ -1,0 +1,42 @@
+-- SCRIPTS GEREI PELO PROPRIO POSTGRESS.
+
+SCHEMAS >>> PUBLIC >>> TABELAS >>> CRIAR SCRIPT (CREATE)
+
+CREATE TABLE IF NOT EXISTS public.tb_cadastrolocal
+(
+    id integer NOT NULL DEFAULT nextval('tb_cadastrolocal_id_seq'::regclass),
+    nome character varying(30) COLLATE pg_catalog."default",
+    endereco character varying(30) COLLATE pg_catalog."default",
+    responsavel character varying(30) COLLATE pg_catalog."default",
+    telefone character varying(30) COLLATE pg_catalog."default",
+    email character varying(30) COLLATE pg_catalog."default",
+    CONSTRAINT tb_cadastrolocal_pkey PRIMARY KEY (id)
+)
+
+CREATE TABLE IF NOT EXISTS public.tb_compromissos
+(
+    id integer NOT NULL DEFAULT nextval('tb_compromissos_id_seq'::regclass),
+    id_contato integer NOT NULL,
+    id_local integer NOT NULL,
+    data character varying(15) COLLATE pg_catalog."default" NOT NULL,
+    hora character varying(10) COLLATE pg_catalog."default" NOT NULL,
+    observacao character varying(255) COLLATE pg_catalog."default",
+    CONSTRAINT tb_compromissos_pkey PRIMARY KEY (id),
+    CONSTRAINT tb_compromissos_id_contato_fkey FOREIGN KEY (id_contato)
+        REFERENCES public.tb_contatos (id) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION,
+    CONSTRAINT tb_compromissos_id_local_fkey FOREIGN KEY (id_local)
+        REFERENCES public.tb_cadastrolocal (id) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+)
+
+CREATE TABLE IF NOT EXISTS public.tb_contatos
+(
+    id integer NOT NULL DEFAULT nextval('tb_contatos_id_seq'::regclass),
+    nome character varying(30) COLLATE pg_catalog."default",
+    email character varying(100) COLLATE pg_catalog."default",
+    celular character varying(15) COLLATE pg_catalog."default",
+    CONSTRAINT tb_contatos_pkey PRIMARY KEY (id)
+)
